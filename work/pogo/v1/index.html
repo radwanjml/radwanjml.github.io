@@ -33,6 +33,14 @@ body{font-family:RH,system-ui,sans-serif;overflow-x:clip}
 .nav .icon{width:32px;height:32px;display:block;visibility:hidden}
 .nav .wm{height:20px;width:auto;display:block}
 .nav .sheet{margin-left:auto}
+.navc{color:inherit;text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:flex;align-items:center;padding:0 4px}.navc:hover{text-decoration:underline}
+.navc:focus-visible,.gearb:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.gear{position:relative}.gearb{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+.gearb[aria-expanded=true] svg{transform:rotate(30deg)}.gearb svg{transition:transform .3s}
+.gearp{position:absolute;right:0;top:48px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;background:var(--paper);border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-width:180px}
+.gearp[hidden]{display:none}
+.endc{padding:120px var(--mm) 96px;border-top:1px solid rgba(250,250,250,.14)}.endc .rp{max-width:46ch;margin:18px 0 32px}.endb{display:flex;align-items:center;gap:28px;flex-wrap:wrap}.endb .btn{margin-top:0}.endcv{color:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
+.nav{color:var(--ink)}body.dark .nav,body.onrest .nav,body.onrest .nav .home{color:#fafafa}
 .snd{display:flex;align-items:center;gap:8px;font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1px solid var(--ink);padding:0 12px;min-height:36px;cursor:pointer}
 .snd:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .sndi{display:flex;align-items:flex-end;gap:2px;height:12px}.sndi i{display:block;width:2px;background:currentColor;height:4px}
@@ -42,7 +50,7 @@ body{font-family:RH,system-ui,sans-serif;overflow-x:clip}
 @keyframes nb{0%{transform:scale(1.14)}40%,100%{transform:scale(1)}}
 body.dark .snd{color:#fafafa;background:rgba(21,15,13,.8);border-color:#fafafa}
 @media (prefers-reduced-motion:reduce){.snd-on .sndi i,.snd-on .nav .icon{animation:none}}
-@media (max-width:520px){.nav .sheet{display:none}.nav .snd{margin-left:auto}}
+@media (max-width:520px){.nav .sheet{display:none}.nav .snd,.navc{margin-left:auto}}
 /* hero */
 .hero{position:relative;z-index:1;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
@@ -141,7 +149,8 @@ body.dark .snd{color:#fafafa;background:rgba(21,15,13,.8);border-color:#fafafa}
 .dk{color:#ff8a3d;margin-bottom:18px}
 .dhd{font-weight:700;font-size:clamp(44px,6.6vw,116px);line-height:.92;letter-spacing:-.04em}
 .stillh{position:absolute;opacity:0;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 58%,transparent 100%)}
-body.onrest .nav{background:rgba(11,8,7,.97)}
+body.onrest .nav{background:#0b0807}   /* 1 Dec: opaque, the 97% one let images bleed through as a seam */
+.rest section,.endc{scroll-margin-top:96px}
 body.dark .nav .home{color:#fafafa}body.dark .nav .sheet{color:#fafafa}
 @media (max-width:767px){.dh{top:auto;bottom:34px;transform:none}.dhd{font-size:clamp(36px,10.4vw,56px)}.dk{margin-bottom:10px}}
 /* step 4: poses */
@@ -234,6 +243,11 @@ body.dark .nav .home{color:#fafafa}body.dark .nav .sheet{color:#fafafa}
   <svg class="wm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-20 -1110 4602 1170" fill="currentColor"><path d="M96.69 0.00V-1000.00H576.52Q675.09 -1000.00 749.34 -961.13Q823.58 -922.26 865.69 -853.41Q907.79 -784.56 907.79 -693.91Q907.79 -605.36 865.69 -536.86Q823.58 -468.36 748.62 -429.48Q673.66 -390.59 576.52 -390.59H273.26V0.00ZM273.26 -538.87H558.14Q636.44 -538.87 683.13 -580.85Q729.81 -622.83 729.81 -692.48Q729.81 -762.83 683.13 -804.80Q636.44 -846.77 558.14 -846.77H273.26Z"/><circle cx="1558.01" cy="-500.00" r="432.02" fill="none" stroke="currentColor" stroke-width="167.38"/><circle cx="1558.01" cy="-500.00" r="273.01"/><path d="M2738.20 15.71Q2627.52 15.71 2532.20 -23.94Q2436.87 -63.58 2364.76 -134.30Q2292.64 -205.01 2252.29 -298.58Q2211.94 -392.16 2211.94 -500.00Q2211.94 -607.84 2251.93 -701.42Q2291.92 -794.99 2363.33 -865.70Q2434.75 -936.42 2530.07 -976.06Q2625.39 -1015.71 2735.36 -1015.71Q2856.69 -1015.71 2964.45 -968.30Q3072.21 -920.89 3144.37 -836.01L3021.73 -721.05Q2968.79 -785.37 2894.30 -819.34Q2819.81 -853.32 2735.36 -853.32Q2662.26 -853.32 2599.91 -826.45Q2537.55 -799.57 2490.96 -751.90Q2444.36 -704.23 2418.56 -640.10Q2392.75 -575.96 2392.75 -500.00Q2392.75 -424.77 2418.91 -359.92Q2445.07 -295.07 2492.36 -247.05Q2539.65 -199.03 2602.71 -172.15Q2665.77 -145.28 2739.57 -145.28Q2819.97 -145.28 2885.30 -177.65Q2950.62 -210.03 2993.28 -266.85Q3035.93 -323.67 3047.31 -395.58H2732.19V-549.49H3234.42V-491.89Q3234.42 -383.40 3196.93 -290.94Q3159.43 -198.49 3092.67 -129.60Q3025.90 -60.70 2935.23 -22.49Q2844.56 15.71 2738.20 15.71Z"/><polygon points="3497.48,-500.00 3766.33,-932.02 4154.56,-932.02 4423.41,-500.00 4154.56,-67.98 3766.33,-67.98" fill="none" stroke="currentColor" stroke-width="167.38" stroke-linejoin="round"/></svg>
  </a>
  <span class="mono sheet">Sheet 01 / 07</span>
+ <a class="mono navc" href="#contact">Contact</a>
+ <div class="gear">
+  <button class="gearb" id="gearb" type="button" aria-expanded="false" aria-controls="gearp" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.650 1.650 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.830 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <div class="gearp mono" id="gearp" hidden><span id="tierlab">Quality</span><button class="tierbtn" id="tierbtn" type="button" aria-describedby="tierlab">Auto</button><button class="tierbtn" id="spinbtn" type="button" aria-pressed="false">Pause turn</button></div>
+ </div>
 </header>
 <main id="main" aria-busy="true">
  <section class="hero" id="top" aria-label="POGO">
@@ -242,7 +256,6 @@ body.dark .nav .home{color:#fafafa}body.dark .nav .sheet{color:#fafafa}
   <div class="scan" aria-hidden="true"></div>
   <h1>Technically, a lamp.</h1>
   <p class="lead">Serious mechanics.<br>Unserious personality.</p>
-  <div class="hud bl mono"><span id="tierlab">Quality</span><button class="tierbtn" id="tierbtn" type="button" aria-describedby="tierlab">Auto</button><button class="tierbtn" id="spinbtn" type="button" aria-pressed="false">Pause turn</button></div>
   <div class="hud br mono" aria-hidden="true">Lens 50 mm</div>
   <p class="sr" id="live" aria-live="polite"></p>
  </section>
@@ -268,7 +281,7 @@ body.dark .nav .home{color:#fafafa}body.dark .nav .sheet{color:#fafafa}
   <div class="rgrid">
    <figure class="r1"><img src="../../../assets/img/pogo/still-hero.webp" width="800" height="1000" loading="lazy" decoding="async" alt="The lamp in brass and black on a desk at night: a row of books, fairy lights in the window and a film poster on the wall"></figure>
    <figure class="r2"><img src="../../../assets/img/pogo/still-front.webp" width="700" height="1000" loading="lazy" decoding="async" alt="Close-up of the first joint: ring-lock collar, hinge cheeks and the socket bolt, in brass on black"></figure>
-   <figure class="r3"><img src="../../../assets/img/pogo/still-clay.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Close-up of the second joint: the swivel collar, hinge and tube end, in brass on black"></figure>
+   <figure class="r3"><img src="../../../assets/img/pogo/still-back.webp" width="800" height="1000" loading="lazy" decoding="async" alt="The same lamp in a second colourway, white with teal rings, by a window in daylight. A render."></figure>
    <figure class="r4"><img src="../../../assets/img/pogo/still-j1.webp" width="700" height="700" loading="lazy" decoding="async" alt="The base from above and to the side: the glowing ring light, a brass knob and the first joint collar"></figure>
   </div>
   <ul class="rdet">
@@ -313,11 +326,17 @@ body.dark .nav .home{color:#fafafa}body.dark .nav .sheet{color:#fafafa}
    <p class="rp strong">A design study. Designed and simulated. Not built, not physically tested. There is no price and nothing to buy.</p>
   </div>
  </section>
+ <section class="endc" id="contact" aria-labelledby="endh">
+  <h2 id="endh" class="rh">Need a product shown like this?</h2>
+  <p class="rp">I design it, check it by simulation and build the page that shows it. Tell me what you're making.</p>
+  <p class="endb"><a class="btn" href="mailto:jameelradwan4@gmail.com?subject=Product%20page">Email me</a><a class="mono endcv" href="../../../assets/cv/Radwan_Jameel_CV.pdf">CV (PDF)</a></p>
+ </section>
  <footer class="cr" id="credits">
   <p class="rh ft">Light work. 5.21 kg of it.</p><p class="rp ft2">Overthinks everything. Like its designer.</p>
   <ul class="crl mono">
    <li>Type: Red Hat Display, SIL Open Font License 1.1, self-hosted.</li>
-   <li>3D: three.js, MIT. Animation: GSAP, GreenSock standard no-charge licence.</li>
+   <li>Settings icon: Feather Icons, MIT.</li>
+  <li>3D: three.js, MIT. Animation: GSAP, GreenSock standard no-charge licence.</li>
    <li>Renders: Blender Cycles. Design, simulation and this page: made with AI assistance (Claude).</li>
    <li>Nothing here was built or tested on a bench.</li>
   </ul>
