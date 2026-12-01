@@ -68,24 +68,25 @@ function splitParts(geo) {         // connected pieces of a merged mesh (positio
 }
 const lin2hex = (c) => "#" + new THREE.Color().setRGB(c[0], c[1], c[2], THREE.LinearSRGBColorSpace).getHexString(THREE.SRGBColorSpace);
 const CATS = [ // [id, label, roles, hint, swatches]
-  ["body", "Body", ["shell"], "Tubes, head shell, arm links", ["#2b2c31", "#d8d5cd", "#1f3b2e", "#8c929c", "#e9e9ec", "#3a4a6b", "#7a2e2e"]],
-  ["accent", "Accent", ["org"], "Rings, knobs, focus ring", ["#f27316", "#1fa89a", "#c89b3c", "#e5e5e5", "#2c4fd0", "#d6336c", "#7bc043"]],
-  ["trim", "Trim", ["dgal"], "End bands, saddles, thin bands", ["#212227", "#b08d57", "#c8ccd2", "#3a3f45", "#6a4a2c", "#0b0b0c"]],
-  ["metal", "Metal", ["alu", "steel"], "Ball joints, collars, neck", ["#d2d4d8", "#c9a24d", "#b87333", "#8b8f98", "#ede8dd", "#2c2d31"]],
-  ["detail", "Head details", ["dark"], "Lens, visor, grille", ["#05060a", "#1b2330", "#2a2a2a", "#10261f"]],
-  ["pads", "Pads", ["pad", "rubber"], "Gripper pads, feet", ["#050505", "#2a2a2c", "#5a4a3a"]],
-  ["base", "Base", ["leg", "plinth"], "Legs and plinth", ["#1a1b1e", "#33353b", "#d8d5cd", "#1f3b2e", "#555a63"]],
-  ["light", "Light ring", ["glow"], "Base LED ring", ["#fff0cf", "#ffd9a0", "#d6ecff", "#ff9a6b", "#c7ffd8"]]];
+  ["body", "Body", ["shell"], "Tubes, head shell, arm links", ["#e7e2d7", "#2b2c31", "#d8d5cd", "#1f3b2e", "#8c929c", "#e9e9ec", "#3a4a6b", "#7a2e2e"]],
+  ["accent", "Accent", ["org"], "Rings, knobs, focus ring", ["#ff5a1f", "#f27316", "#1fa89a", "#c89b3c", "#e5e5e5", "#2c4fd0", "#d6336c", "#7bc043"]],
+  ["trim", "Trim", ["dgal"], "End bands, saddles, thin bands", ["#d3cdc1", "#212227", "#b08d57", "#c8ccd2", "#3a3f45", "#6a4a2c", "#0b0b0c"]],
+  ["metal", "Metal", ["alu", "steel"], "Ball joints, collars, neck", ["#b9bcc2", "#d2d4d8", "#c9a24d", "#b87333", "#8b8f98", "#ede8dd", "#2c2d31"]],
+  ["detail", "Head details", ["dark"], "Lens, visor, grille", ["#16171a", "#05060a", "#1b2330", "#2a2a2a", "#10261f"]],
+  ["pads", "Pads", ["pad", "rubber"], "Gripper pads, feet", ["#1a1a1c", "#050505", "#2a2a2c", "#5a4a3a"]],
+  ["base", "Base", ["leg", "plinth"], "Legs and plinth", ["#2a2c31", "#1a1b1e", "#33353b", "#d8d5cd", "#1f3b2e", "#555a63"]],
+  ["light", "Light ring", ["glow"], "Base LED ring", ["#fff0d6", "#fff0cf", "#ffd9a0", "#d6ecff", "#ff9a6b", "#c7ffd8"]]];
 const FINISH = { matte: [0.05, 0.62], satin: [0.35, 0.38], metal: [0.95, 0.28] };
 const DEFAULT_COLORS = () => { const o = {}; for (const [id, , roles] of CATS) { const r = ROLE0[roles[0]]; o[id] = { hex: lin2hex(r[0]), finish: r[1] > 0.8 ? "metal" : r[1] > 0.3 ? "satin" : "matte" }; } return o; };
 const THEMES = {
+  "Bone & Signal": { body: ["#e7e2d7", "matte"], accent: ["#ff5a1f", "satin"], trim: ["#d3cdc1", "matte"], metal: ["#b9bcc2", "metal"], detail: ["#16171a", "satin"], pads: ["#1a1a1c", "matte"], base: ["#2a2c31", "matte"], light: ["#fff0d6", "satin"] },   // Red, 2 Dec: the default finish, same as the POGO page
   "Graphite & Orange": null,
   "Bone & Teal": { body: ["#d8d5cd", "satin"], accent: ["#1fa89a", "satin"], trim: ["#3a3f45", "metal"], metal: ["#d2d4d8", "metal"], detail: ["#10151c", "satin"], pads: ["#0b0b0c", "matte"], base: ["#2a2d31", "satin"], light: ["#fff0cf", "matte"] },
   "Forest & Brass": { body: ["#1f3b2e", "satin"], accent: ["#c89b3c", "metal"], trim: ["#b08d57", "metal"], metal: ["#c9a24d", "metal"], detail: ["#0b1410", "satin"], pads: ["#0b0b0c", "matte"], base: ["#14211b", "satin"], light: ["#ffd9a0", "matte"] },
   "Blackout": { body: ["#0e0f11", "matte"], accent: ["#e5e5e5", "satin"], trim: ["#2c2d31", "metal"], metal: ["#2c2d31", "metal"], detail: ["#000000", "satin"], pads: ["#050505", "matte"], base: ["#0a0a0b", "matte"], light: ["#d6ecff", "matte"] },
   "Sand & Cobalt": { body: ["#c8b8a0", "satin"], accent: ["#2c4fd0", "satin"], trim: ["#6a4a2c", "metal"], metal: ["#ede8dd", "metal"], detail: ["#10131f", "satin"], pads: ["#2a2a2c", "matte"], base: ["#8c7f6c", "satin"], light: ["#fff0cf", "matte"] },
   "Steel & Rose": { body: ["#8c929c", "metal"], accent: ["#d6336c", "satin"], trim: ["#3a3f45", "metal"], metal: ["#d2d4d8", "metal"], detail: ["#0b0b10", "satin"], pads: ["#0b0b0c", "matte"], base: ["#33353b", "satin"], light: ["#ff9a6b", "matte"] }};
-let colors = DEFAULT_COLORS(); const roleMat = {};
+let colors = themeColors("Bone & Signal"); const roleMat = {};
 const DBG = new URLSearchParams(location.search);   // dev flags: ?noglass ?nolights ?noshadow
 function makeGlass() { if (DBG.has("noglass")) return new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.05 }); return new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 0.004, ior: 1.5, specularIntensity: 1, envMapIntensity: 1.6 }); }
 function addHeadLights(root) { if (DBG.has("nolights")) return;        // real lights at the apertures, aimed along the head's look axis (rig.physics.head.look_local)
