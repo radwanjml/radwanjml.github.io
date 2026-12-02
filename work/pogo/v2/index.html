@@ -283,6 +283,14 @@ body.onrest .tb,body.dark .tb{opacity:0}
 @media (max-width:767px){.xtag::before{content:"";position:absolute;z-index:-1;inset:-16px -22px -12px -22px;background:radial-gradient(closest-side,rgba(243,243,242,.9) 60%,rgba(243,243,242,0));pointer-events:none}}
 .tier3 .fins,.tier3 .finn{display:none}   /* 4F: no live lamp to recolour on T3 */
 @media (min-width:768px) and (max-width:1099px){body.pasthero .tb{opacity:0}.tb{transform:scale(.82);transform-origin:100% 100%}.hero .hud{bottom:96px}}
+
+/* 3 Dec device pass. Big screens (QHD, ultrawide): wider stage, type grows with the screen instead of stopping at its 1920 size */
+@media (min-width:2200px){:root{--stage:2240px}.hero h1{font-size:clamp(104px,4.8vw,176px)}.hero .lead{font-size:clamp(28px,1.25vw,42px)}.rh{font-size:clamp(76px,3.3vw,124px)}.rp{font-size:clamp(20px,.82vw,28px)}
+ .zhd{font-size:clamp(84px,3.5vw,132px)}.xtag .nm{font-size:clamp(40px,1.6vw,58px)}.xtag .nt{font-size:clamp(21px,.88vw,30px)}.xsub{font-size:clamp(17px,.8vw,26px)}.nav{height:88px}.endt{max-width:min(40vw,1100px)}.endc .rh{max-width:13ch}}
+/* short landscape phones: the hint and sub-line no longer stack, title block hidden (it sat on the lamp), end card fits one screen */
+@media (orientation:landscape) and (max-height:520px){.hero .lead{transform:none;bottom:56px}.tb{display:none}
+ .endc{padding:60px var(--mm) 20px;align-items:flex-end}.endc .rh{font-size:clamp(28px,7.5vh,40px)}.endc .rp{margin:10px 0 16px;font-size:15px}.endt{max-width:52%}}
+
 </style>
 </head>
 <body>
