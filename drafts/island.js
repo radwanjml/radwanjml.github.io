@@ -662,7 +662,7 @@ export async function initIsland({ stageEl, liveEl, plate, labels = [], onEnter,
     for (const m of active.mats) { m.colorWrite = true; m.depthWrite = true; }
     camera.layers.set(0);
 
-    if (firstFrame) { firstFrame = false; canvas.style.opacity = '1'; }
+    if (firstFrame) { firstFrame = false; canvas.style.opacity = '1'; document.documentElement.classList.remove('gl-wait'); }
   }
 
   await setMode(plate.mode);

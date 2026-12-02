@@ -325,6 +325,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 70px; }
   .row { margin-bottom: 72px; } .row:last-child { margin-bottom: 0; }
   .about { padding-bottom: 88px; }
 }
+:root.gl-wait .stage .ruin { opacity: 0 !important; pointer-events: none; }   /* 3 Dec 2026: labels fade in with the island once placed */
 </style>
 </head>
 <body>
@@ -338,7 +339,8 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 70px; }
 <script>
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 (function () {
-  var need = { island: !!document.createElement('canvas').getContext('webgl2'), poster: true }, t0 = Date.now();
+  var need = { island: false, poster: true }, t0 = Date.now();
+  if (document.createElement('canvas').getContext('webgl2')) { document.documentElement.classList.add('gl-wait'); setTimeout(function () { document.documentElement.classList.remove('gl-wait'); }, 6000); }   // ruin labels wait for the island to place them (no 40 px jump), max 6 s   // 3 Dec 2026 perf: lift on the poster (it IS the island picture); Pip and the rings fade in over it (0.8 s) when WebGL is ready. Was: wait for the island too, up to 6 s
   function finish() { var l = document.getElementById('loader'); if (l && !l.classList.contains('done')) setTimeout(function () { if (!location.hash) scrollTo(0, 0); l.classList.add('done'); setTimeout(function () { l.style.display = 'none'; }, 1000); }, Math.max(0, 500 - (Date.now() - t0))); }
   window.__loaderDone = finish;
   window.__loaded = function (k) { need[k] = false; if (!need.island && !need.poster) finish(); };
