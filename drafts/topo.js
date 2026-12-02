@@ -68,16 +68,24 @@ void main(){
 export function initTopo(canvas, { mode = 'dark', reducedMotion = false, scale = 360, seed = 7.0, speed = 0.3, variety = 0, maxDpr = 0.75 } = {}) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
   if (!gl || !gl.getExtension('OES_standard_derivatives')) return null;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };   // 3 Dec 2026 perf: no status read here (it waited ~2 s for the GPU on phones); checked once the link is done
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }'));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
-  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.linkProgram(prog);
+  const pc = gl.getExtension('KHR_parallel_shader_compile');   // link off the main thread where supported; draw once it is done
+  let ready = false, u = null;
+  const finish = () => {
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('topo:', gl.getProgramInfoLog(prog)); return; }
+    gl.useProgram(prog);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = (n) => gl.getUniformLocation(prog, n);
-  const u = { scale: U('uScale'), ink: U('uInk'), res: U('uRes'), time: U('uTime'), scroll: U('uScroll'), variety: U('uVariety'), dpr: U('uDpr'), low: U('uLow'), mid: U('uMid'), high: U('uHigh'), line: U('uLine') };
+  u = { scale: U('uScale'), ink: U('uInk'), res: U('uRes'), time: U('uTime'), scroll: U('uScroll'), variety: U('uVariety'), dpr: U('uDpr'), low: U('uLow'), mid: U('uMid'), high: U('uHigh'), line: U('uLine') };
+    ready = true; size(); draw(1); kick();
+  };
+  const poll = () => (pc && !gl.getProgramParameter(prog, pc.COMPLETION_STATUS_KHR) ? setTimeout(poll, 50) : finish());
 
   const cur = JSON.parse(JSON.stringify(PALETTE[mode] || PALETTE.dark));
   let target = PALETTE[mode] || PALETTE.dark;
@@ -90,6 +98,7 @@ export function initTopo(canvas, { mode = 'dark', reducedMotion = false, scale =
     gl.viewport(0, 0, w, h);
   }
   function draw(dt) {
+    if (!ready) return;
     const k = 1 - Math.exp(-dt * 3.2);   // colours cross-fade with the plate (~1.2 s)
     scale += (scaleTarget - scale) * (1 - Math.exp(-dt * 1.2));   // per-section zoom eases in slowly
     gl.uniform1f(u.scroll, scroll);
@@ -113,7 +122,7 @@ export function initTopo(canvas, { mode = 'dark', reducedMotion = false, scale =
   const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   new ResizeObserver(() => { size(); kick(); }).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(canvas);
-  size(); draw(1);
+  size(); poll();
   return {
     setPaused(p) { if (paused === p) return; paused = p; if (!p) kick(); },
     setMode(m) { target = PALETTE[m] || PALETTE.dark; settle = 90; kick(); },

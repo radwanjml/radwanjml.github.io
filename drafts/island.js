@@ -309,11 +309,34 @@ export async function initIsland({ stageEl, liveEl, plate, labels = [], onEnter,
   walk.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ visible: false }); });
   walk.updateMatrixWorld(true);
   scene.add(ground);
-  const down = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), from = new THREE.Vector3();
+  // 3 Dec 2026 perf: groundAt raycast the whole walk mesh several times a frame (~2 s of a phone's first 12 s).
+  // Now its triangles are bucketed once on an x/z grid; a lookup tests only the few under the point and returns the
+  // highest surface there, which is what the downward ray from y = 20 returned.
+  const tris = [], tv = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  walk.traverse((o) => {
+    if (!o.isMesh) return; const g = o.geometry, pa = g.attributes.position, ix = g.index, n = ix ? ix.count : pa.count;
+    for (let t = 0; t < n; t += 3) {
+      for (let v = 0; v < 3; v++) tv[v].fromBufferAttribute(pa, ix ? ix.getX(t + v) : t + v).applyMatrix4(o.matrixWorld);
+      tris.push(tv[0].x, tv[0].y, tv[0].z, tv[1].x, tv[1].y, tv[1].z, tv[2].x, tv[2].y, tv[2].z);
+    }
+  });
+  const GC = 0.1, buckets = new Map(), bk = (i, k) => i * 100003 + k;
+  for (let t = 0; t < tris.length; t += 9) {
+    const x0 = Math.floor(Math.min(tris[t], tris[t + 3], tris[t + 6]) / GC), x1 = Math.floor(Math.max(tris[t], tris[t + 3], tris[t + 6]) / GC);
+    const z0 = Math.floor(Math.min(tris[t + 2], tris[t + 5], tris[t + 8]) / GC), z1 = Math.floor(Math.max(tris[t + 2], tris[t + 5], tris[t + 8]) / GC);
+    for (let i = x0; i <= x1; i++) for (let k = z0; k <= z1; k++) { const key = bk(i, k); let a = buckets.get(key); if (!a) buckets.set(key, (a = [])); a.push(t); }
+  }
   const groundAt = (x, z, fallback) => {
-    from.set(x, 20, z); down.set(from, DOWN);
-    const h = down.intersectObject(walk, true)[0];
-    return h ? h.point.y : fallback;
+    const a = buckets.get(bk(Math.floor(x / GC), Math.floor(z / GC))); if (!a) return fallback;
+    let best = -Infinity;
+    for (const t of a) {
+      const ax = tris[t], az = tris[t + 2], bx = tris[t + 3], bz = tris[t + 5], cx = tris[t + 6], cz = tris[t + 8];
+      const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(d) < 1e-12) continue;
+      const w0 = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, w1 = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, w2 = 1 - w0 - w1;
+      if (w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6) continue;
+      const y = w0 * tris[t + 1] + w1 * tris[t + 4] + w2 * tris[t + 7]; if (y > best && y <= 20) best = y;
+    }
+    return best > -Infinity ? best : fallback;
   };
   scene.add(makeProxies(L, groundAt));
 
