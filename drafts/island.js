@@ -680,6 +680,21 @@ export async function initIsland({ stageEl, liveEl, plate, labels = [], onEnter,
     camera.layers.set(LAYER.char); camera.layers.enable(LAYER.ground);
     await renderer.compileAsync(scene, camera);
     camera.layers.set(0);
+    // 3 Dec 2026 perf: on Windows Chrome (ANGLE) a program is only finished at its first draw, so the first frame still
+    // blocked ~1 s. Draw each mesh once into a 1 px scissor, one per task, in both pass set-ups (same lights as tick()).
+    const warm = async (passB) => {
+      suns.forEach((d, i) => { d.castShadow = !passB && i === caster; }); groundSun.castShadow = passB;
+      if (passB) { camera.layers.set(LAYER.char); camera.layers.enable(LAYER.ground); } else { camera.layers.set(0); camera.layers.enable(LAYER.proxy); }
+      const objs = []; scene.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints) && o.material && o.layers.test(camera.layers)) objs.push(o); });
+      const cl = camera.layers.mask, ac = renderer.autoClear;
+      for (const o of objs) {
+        const lm = o.layers.mask; o.layers.set(30); camera.layers.set(30);
+        try { renderer.autoClear = false; renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true); renderer.render(scene, camera); }
+        finally { renderer.setScissorTest(false); renderer.autoClear = ac; o.layers.mask = lm; camera.layers.mask = cl; }
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    };
+    await warm(false); await warm(true); camera.layers.set(0);
   } catch (e) { /* older browsers: the first frame compiles as before */ }
   renderer.setAnimationLoop(tick);
 
