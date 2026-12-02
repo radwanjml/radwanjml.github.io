@@ -340,6 +340,7 @@ export async function initIsland({ stageEl, liveEl, plate, labels = [], onEnter,
   };
   scene.add(makeProxies(L, groundAt));
 
+  let sceneB = null;   // pass B's own lights state (see tick)
   // ---------- lights ----------
   const suns = [0, 1, 2].map(() => {
     const d = new THREE.DirectionalLight(0xffffff, 0); d.shadow.mapSize.set(1024, 1024);
@@ -658,7 +659,12 @@ export async function initIsland({ stageEl, liveEl, plate, labels = [], onEnter,
     groundSun.castShadow = true;
     for (const m of active.mats) { m.colorWrite = false; m.depthWrite = false; }
     camera.layers.set(LAYER.char); camera.layers.enable(LAYER.ground);
-    renderer.render(scene, camera);
+    // 3 Dec 2026 perf: pass B renders through its own Scene that shares the same children. three.js keeps one lights state per
+    // scene, so each pass now keeps a stable light set; before, flipping castShadow every frame made every material re-check its
+    // program twice a frame. World matrices are already current from pass A.
+    if (!sceneB) { sceneB = new THREE.Scene(); sceneB.children = scene.children; sceneB.matrixWorldAutoUpdate = false; }
+    sceneB.environment = scene.environment; sceneB.fog = scene.fog;
+    renderer.render(sceneB, camera);
     for (const m of active.mats) { m.colorWrite = true; m.depthWrite = true; }
     camera.layers.set(0);
 
