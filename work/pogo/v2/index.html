@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
@@ -8,12 +7,12 @@
 <script>/* 4C+: when the page will draw the lamp, the still never shows (no flash, no wipe); T3 sets it back inline */try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.add("draw")}catch(e){}</script>
 <title>POGO, technically a lamp | Radwan Jameel, 3D product design</title>
 <meta name="description" content="POGO is a modular desk lamp by Radwan Jameel, designed in CAD, checked by simulation and shown in interactive 3D. Over-engineered, under-existing: designed and simulated, not built.">
-<link rel="canonical" href="https://radwanjml.github.io/work/pogo/v1/">
-<meta property="og:url" content="https://radwanjml.github.io/work/pogo/v1/">
+<link rel="canonical" href="https://radwanjml.github.io/work/pogo/v2/">
+<meta property="og:url" content="https://radwanjml.github.io/work/pogo/v2/">
 <meta name="author" content="Radwan Jameel">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"POGO, a modular desk lamp","url":"https://radwanjml.github.io/work/pogo/v1/","image":"https://radwanjml.github.io/assets/img/pogo/og-v1.jpg","description":"A modular desk lamp designed in CAD and checked by simulation, shown as an interactive 3D page. Designed and simulated, not built.","creator":{"@type":"Person","name":"Radwan Jameel","url":"https://radwanjml.github.io/"},"dateCreated":"2026-11","keywords":"product design, 3D, Three.js, Blender, CAD, desk lamp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"POGO, a modular desk lamp","url":"https://radwanjml.github.io/work/pogo/v2/","image":"https://radwanjml.github.io/assets/img/pogo/og-v2.jpg","description":"A modular desk lamp designed in CAD and checked by simulation, shown as an interactive 3D page. Designed and simulated, not built.","creator":{"@type":"Person","name":"Radwan Jameel","url":"https://radwanjml.github.io/"},"dateCreated":"2026-11","keywords":"product design, 3D, Three.js, Blender, CAD, desk lamp"}</script>
 <meta property="og:type" content="website"><meta property="og:title" content="POGO, technically a lamp"><meta property="og:description" content="A modular desk lamp that exists only as CAD and simulation. Designed and simulated, not built.">
-<meta property="og:image" content="https://radwanjml.github.io/assets/img/pogo/og-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://radwanjml.github.io/assets/img/pogo/og-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg">
 <link rel="preload" href="../../../assets/fonts/pogo/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -42,7 +41,7 @@ body{font-family:RH,system-ui,sans-serif;overflow-x:clip}
 .gearp{position:absolute;right:0;top:48px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;background:var(--paper);border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-width:180px}
 .gearp[hidden]{display:none}
 .endc{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px var(--mm);color:#fafafa;pointer-events:none}.endt{pointer-events:auto;max-width:min(46ch,44vw)}@media (max-width:767px){.endc{align-items:flex-end;padding-bottom:56px}.endt{max-width:none}}.endw .endt>*{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}.endw.endon .endt>*{opacity:1;transform:none}.endw.endon .endt>:nth-child(2){transition-delay:.25s}.endw.endon .endt>:nth-child(3){transition-delay:.5s}.endw.endon .endt>:nth-child(4){transition-delay:.7s}
-.endc{border-top:1px solid rgba(250,250,250,.14)}.endc .rp{max-width:46ch;margin:18px 0 32px}.endb{display:flex;align-items:center;gap:28px;flex-wrap:wrap}.endb .btn{margin-top:0}.endcv{color:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
+.endc{border-top:0}.endc .rp{max-width:46ch;margin:18px 0 32px}.endb{display:flex;align-items:center;gap:28px;flex-wrap:wrap}.endb .btn{margin-top:0}.endcv{color:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
 .nav{color:var(--ink)}body.dark .nav,body.onrest .nav,body.onrest .nav .home{color:#fafafa}
 .snd{display:flex;align-items:center;gap:8px;font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1px solid var(--ink);padding:0 12px;min-height:36px;cursor:pointer}
 .snd:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -112,6 +111,8 @@ body.dark .snd{color:#fafafa;background:rgba(21,15,13,.8);border-color:#fafafa}
 .xtag .nt:empty{display:none}
 .xtag .nm{font-size:clamp(22px,1.9vw,30px);font-weight:600;line-height:1.12;letter-spacing:-.015em;text-shadow:0 0 14px var(--paper),0 0 5px var(--paper)}
 .xprog{position:absolute;left:var(--mm);right:auto;bottom:28px;color:#16181d;opacity:0;font-size:13px;letter-spacing:.08em}
+.xprog::after{content:"";display:block;margin-top:8px;width:120px;height:1px;background:linear-gradient(90deg,#16181d calc(var(--pg,0)*100%),rgba(22,24,29,.18) 0)}
+@media (min-width:1100px){.xtag{max-width:34ch}.xtag .nm{font-size:clamp(30px,2.3vw,40px)}.xtag .nt{font-size:clamp(18px,1.25vw,21px);max-width:34ch}}
 .xfade{position:absolute;left:0;right:0;bottom:0;height:36%;opacity:0;pointer-events:none;background:linear-gradient(to bottom,rgba(242,242,240,0),rgba(242,242,240,.95) 28%,rgba(242,242,240,.97))}
 .xlead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;overflow:visible}.xlead polyline{stroke:#16181d;stroke-width:1}.xlead circle{fill:var(--paper);stroke:#16181d;stroke-width:1.2}
 .xtag .num{font-size:13px}.xtag .nt{font-size:17px}
@@ -125,6 +126,7 @@ body.dark .snd{color:#fafafa;background:rgba(21,15,13,.8);border-color:#fafafa}
 @media (max-width:767px){.xsub{bottom:88px;font-size:15px}.xprog{bottom:40px}.xhw{top:63%}.xh{font-size:clamp(40px,11.6vw,64px)}}
 /* rest of the page: dark room continues */
 .rest{position:relative;z-index:1;background:#0b0807;color:#fafafa}
+.rest::after{content:"";position:absolute;left:0;right:0;top:100%;height:clamp(120px,18vh,220px);background:linear-gradient(#0b0807,rgba(11,8,7,.55) 45%,rgba(11,8,7,0));pointer-events:none}   /* 3 Dec: soft hand-off into the end card, no hard seam */
 .rest a{color:#fafafa}
 .rest .rk{color:#ff8a3d;margin-bottom:16px}
 .rh{font-weight:700;font-size:clamp(34px,4.6vw,76px);line-height:.96;letter-spacing:-.035em}
@@ -145,6 +147,9 @@ body.dark .snd{color:#fafafa;background:rgba(21,15,13,.8);border-color:#fafafa}
 .cs-h{max-width:18ch}.csc{max-width:56ch;margin-top:40px}.csc .rp{margin-top:18px}.csh{margin-top:44px;font-size:clamp(20px,1.6vw,26px);font-weight:700;letter-spacing:-.01em}
 .lead2{font-size:clamp(19px,1.5vw,24px);color:#fafafa}
 .td{margin:36px 0 12px;max-width:min(100%,900px)}.td figcaption{margin-top:10px;color:#b8b0aa;font-size:11px}
+/* 3 Dec desk polish: case study in two columns, the teardown stays beside the text (no empty right half at 1440/1920) */
+@media (min-width:1100px){.csc{max-width:none;display:grid;grid-template-columns:minmax(0,58ch) minmax(0,1fr);column-gap:clamp(48px,6vw,120px)}.csc>*{grid-column:1}
+.csc .td{grid-column:2;grid-row:1/span 14;position:sticky;top:120px;align-self:start;margin:6px 0 0;max-width:none}}
 .cr{padding-bottom:64px}.ft{margin-top:0}.ft2{margin-top:10px}
 .crl{list-style:none;padding:0;margin:56px 0 0;display:flex;flex-direction:column;gap:8px;color:#b8b0aa;font-size:11px;max-width:90ch;text-transform:none;letter-spacing:.04em}
 .crn{margin-top:32px;font-size:11px;color:#b8b0aa}.endc .crn{margin:40px 0 0;letter-spacing:.06em;line-height:2.2}.endc .crn a{display:inline-block;padding:6px 0;color:inherit}@media (max-width:767px){.endc{padding-bottom:20px}.endc .rp{margin:14px 0 24px}.endc .crn{margin-top:18px;line-height:1.7;font-size:11px}}.crn a{text-decoration:underline;text-underline-offset:3px}
