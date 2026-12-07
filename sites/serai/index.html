@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#12100e">
 <link rel="canonical" href="https://radwanjml.github.io/sites/serai/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tibr Studio">
+<meta property="og:site_name" content="Radwan Jameel">
 <meta property="og:title" content="SERAI — a tower that builds itself">
 <meta property="og:description" content="A 22-storey Hyderabad residential tower assembling itself in one screen. Procedural geometry, zero images.">
 <meta property="og:url" content="https://radwanjml.github.io/sites/serai/">
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .h1{font-family:var(--display);font-weight:700;color:var(--bone);
   font-size:calc(46px*var(--k));line-height:.98;letter-spacing:-.015em;margin:0}
 .h1 .sub{display:block;font-family:var(--sans);font-weight:600;color:var(--accent);
-  font-size:calc(11.5px*var(--k));letter-spacing:.20em;text-transform:uppercase;
+  font-size:max(12px,calc(11.5px*var(--k)));letter-spacing:.20em;text-transform:uppercase;
   margin-top:calc(12px*var(--k))}
 .blurb{margin:calc(20px*var(--k)) 0 0;font-size:calc(13px*var(--k));line-height:1.62;
   color:var(--text);max-width:30ch}
@@ -99,7 +99,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rule .n.done{color:var(--accent)}
 .rule .u{font-size:max(11px,calc(9.5px*var(--k)));letter-spacing:.26em;color:var(--faint);font-weight:700;
   text-transform:uppercase;margin-top:calc(6px*var(--k))}
-.rule .lvl{margin-top:calc(18px*var(--k));font-size:calc(11px*var(--k));color:var(--dim);
+.rule .lvl{margin-top:calc(18px*var(--k));font-size:max(12px,calc(11px*var(--k)));color:var(--dim);
   font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .rule .lvl b{color:var(--bone)}
 
@@ -135,7 +135,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bootin{width:min(300px,62vw);text-align:center}
 .bootbar{height:1px;background:var(--line);margin:18px 0 10px;position:relative;overflow:hidden}
 .bootbar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:0;transition:width .2s}
-.bootlbl{font-size:11px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;font-weight:700}
+.bootlbl{font-size:12px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;font-weight:700}
 
 #fallback{display:none;position:absolute;inset:0;z-index:19;padding:8vw;
   background:linear-gradient(160deg,#1b1815,#12100e)}
@@ -154,7 +154,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
      wordmark where it cannot be seen. */
   .ctrls{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));
     justify-content:space-between;gap:0;padding:0 16px;pointer-events:auto;z-index:8}
-  .btn{border-bottom:0;font-size:11px;padding:7px 4px;text-align:center;line-height:1.55;
+  .btn{border-bottom:0;font-size:12px;padding:7px 4px;text-align:center;line-height:1.55;
     letter-spacing:.12em}
   .btn b{display:block}
   .lede{left:16px;right:16px;top:88px;width:auto}
@@ -166,12 +166,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .rule{left:16px;right:auto;top:auto;bottom:calc(104px + env(safe-area-inset-bottom));
     text-align:left;width:130px}
   .rule .n{font-size:40px;line-height:.9}
-  .rule .u{margin-top:2px;font-size:11px;letter-spacing:.16em}
-  .rule .lvl{margin-top:5px;font-size:11px}
-  .plaque{font-size:11px;padding:5px 9px}
+  .rule .u{margin-top:2px;font-size:12px;letter-spacing:.16em}
+  .rule .lvl{margin-top:5px;font-size:12px}
+  .plaque{font-size:12px;padding:5px 9px}
   .transport{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
   .clock{min-width:62px}
 }
+.by{display:inline-block;margin-top:6px;padding:10px 0;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--dim);text-decoration:none}
+.by:hover,.by:focus-visible{color:var(--bone)}
+@media (max-width:860px){ .play{width:44px;height:44px} }
 @media (max-width:400px){ .specs .spec:nth-child(n+3){display:none} }
 
 @media (prefers-reduced-motion:reduce){ *{transition-duration:.01ms !important} }
@@ -189,7 +192,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="scrim" aria-hidden="true"></div>
 
   <header class="top">
-    <div class="mark">SERAI<small>Financial District &middot; Hyderabad</small></div>
+    <div class="mark">SERAI<small>Financial District &middot; Hyderabad</small><a class="by" href="https://radwanjml.github.io/">by Radwan Jameel &rarr;</a></div>
     <div class="strap">Construction study / 01</div>
     <nav class="ctrls" aria-label="Scene controls">
       <button class="btn" id="massBtn">Massing <b>Point</b></button>
@@ -200,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <div class="lede">
     <p class="eyebrow">Tower 01 &middot; Nanakramguda</p>
-    <h1 class="h1">Watch it<br>go up.<span class="sub" id="subline">Twenty-two storeys, five seconds</span></h1>
+    <h1 class="h1">Watch it<br>go up.<span class="sub" id="subline">Twenty-two storeys, six seconds</span></h1>
     <p class="blurb">Every buyer asks the same question and no brochure answers it: what will actually be standing here? This is the whole build, foundation to handover, in one screen.</p>
     <dl class="specs" id="specs">
       <div class="spec"><dt>Storeys</dt><dd id="sp1">22</dd><canvas></canvas></div>
@@ -247,7 +250,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* =====================================================================
  * SERAI v2 — the build line
  * A cut plane rises through a finished model; everything below it is
- * built work. Original code, Tibr Studio 2026. Three.js r149 (MIT).
+ * built work. Original code, Radwan Jameel 2026. Three.js r149 (MIT).
  *
  * v2 changes, against Red's note of 5 Sep:
  *   - the build curve is C1 continuous (monotone cubic), so the line
