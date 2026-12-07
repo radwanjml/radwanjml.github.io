@@ -378,7 +378,7 @@ function texGlass(seed){
   g.fillStyle='#5f7383'; g.fillRect(0,0,S,S);
   for(j=0;j<S/CH;j++) for(i=0;i<S/CW;i++){
     var t=r(), head=1-j/(S/CH);
-    var base = 74 + t*26 + head*66;
+    var base = 90 + t*26 + head*72;
     g.fillStyle='rgb('+Math.round(base*0.80)+','+Math.round(base*0.92)+','+Math.round(base*1.04)+')';
     g.fillRect(i*CW+2,j*CH+2,CW-4,CH-5);
     g.fillStyle='rgb(46,53,59)';                    /* spandrel under each pane */
@@ -408,7 +408,7 @@ function texGround(seed){
     var v=fbm(n,x/22,y/22,5,.55), w=fbm(n,x/4,y/4,2,.5);
     var l=0.40+v*0.34+w*0.12;
     var i=(y*S+x)*4;
-    d[i]=255*l*0.74; d[i+1]=255*l*0.80; d[i+2]=255*l*0.52; d[i+3]=255;
+    d[i]=255*l*0.84; d[i+1]=255*l*0.80; d[i+2]=255*l*0.56; d[i+3]=255;
   }
   g.putImageData(im,0,0);
   return c;
@@ -551,7 +551,7 @@ function buildMaterials(){
     color:0xd8d2c6, roughness:0.96, metalness:0.0 });
   MAT.crane = new T.MeshStandardMaterial({ color:0xd8892f, roughness:0.58, metalness:0.28 });
   MAT.craneD= new T.MeshStandardMaterial({ color:0x4a4844, roughness:0.70, metalness:0.30 });
-  MAT.ground= new T.MeshStandardMaterial({ map:TEX.ground, color:0x47512f, roughness:1.0, metalness:0.0 });
+  MAT.ground= new T.MeshStandardMaterial({ map:TEX.ground, color:0x5a5838, roughness:1.0, metalness:0.0 });
   MAT.bark  = new T.MeshStandardMaterial({ color:0x4a3f33, roughness:0.98, metalness:0.0, flatShading:true });
   MAT.leaf  = new T.MeshStandardMaterial({ color:0xffffff, roughness:0.88, metalness:0.0, flatShading:true });
   MAT.far   = new T.MeshStandardMaterial({ color:0x18200f, roughness:1.0, metalness:0.0, flatShading:true });
@@ -1012,7 +1012,7 @@ function buildSite(){
     mtx.compose(pos,q,sc);
     trunks.setMatrixAt(NEAR+i,mtx);
     for(var kk=0;kk<3;kk++){
-      var rr2=fh2*(0.28+r()*0.18);
+      var rr2=fh2*(0.22+r()*0.12);
       var by2=fh2*(0.70+kk*0.15)+rr2*0.10;
       e.set(r()*3,r()*6.28,r()*3); q.setFromEuler(e);
       pos.set(fx2+(r()-0.5)*fh2*0.34, by2, fz2+(r()-0.5)*fh2*0.34);
@@ -1226,10 +1226,10 @@ function buildCrane(){
 var TIMES=[
   { id:'Morning', az: 1.15, el:0.40, sun:0xffeacb, sunI:2.65,
     hemiS:0x9dbcdc, hemiG:0x5a5044, hemiI:0.78, ambI:0.20, rimI:0.50, rimC:0xbcd2ee,
-    fog:0x9aa08c, fogN:86, fogF:300, win:0.0,
+    fog:0xc4c0a8, fogN:90, fogF:310, win:0.0,
     exp:0.60, sat:1.10, bloom:0.16, rays:0.0, lift:0.008,
-    sky:['#1d4470','#2f6291','#5d8aab','#93aaae','#c6b899','#dcc9a4'],
-    cloud:{a:0.85, c:[250,246,238]} },
+    sky:['#2c639c','#4a85bb','#7ba6cc','#aec6d6','#dcd5c0','#eedcba'],
+    cloud:{a:0.62, c:[252,249,243]} },
 
   { id:'Dusk',    az: 1.86, el: 0.12, sun:0xff9a4e, sunI:3.15,
     hemiS:0x8fa2c4, hemiG:0x50432f, hemiI:0.46, ambI:0.18, rimI:0.85, rimC:0x8fb2e8,
@@ -1432,9 +1432,9 @@ function initPost(){
       /* split tone: shadows toward slate, highlights toward warm stone. This
          is the single biggest reason a stylised frame reads as photographed
          rather than as flat-shaded. */
-      ' c=mix(c,c*vec3(0.86,0.96,1.14),smoothstep(0.56,0.0,l)*0.68);\n'+
+      ' c=mix(c,c*vec3(0.86,0.96,1.14),smoothstep(0.56,0.0,l)*0.40);\n'+
       ' c=mix(c,c*vec3(1.045,1.005,0.955),smoothstep(0.48,1.0,l)*0.40);\n'+
-      ' float v=smoothstep(1.30,0.30,length(d*vec2(1.0,0.95))*1.38);\n'+
+      ' float v=smoothstep(1.30,0.30,length(d*vec2(1.0,0.95))*1.16);\n'+
       ' c*=mix(1.0,v,uVig);\n'+
       /* Grain held for ~90 ms. Re-rolled every frame it is not grain, it is a
          60 Hz shimmer over the whole picture. */
